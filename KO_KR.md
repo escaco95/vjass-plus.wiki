@@ -51,7 +51,7 @@ when 환경변수 import 경로
 - 모든 `vJASS+` 파일은 반드시 `.jp` 확장자로 끝나야 합니다.
 - `경로` 에서 파일의 확장자는 생략할 수 있습니다.
   - 예시) 🆗 `import OtherFile.jp`, 🆗 `import OtherFile`
-- `환경변수` 는 `vJASS+ py 파일` 을 실행할 때 `명령줄` 에서 뒤에 붙인 태그입니다
+- `환경변수` 는 `vJASS+ py 파일` 을 실행할 때 `명령줄` 뒤에 붙인 추가 옵션입니다
   - 환경변수 없는 예시) `python vjassp.py "MyRPGMap.jp"`
     - 이 경우 `when DEBUG` 이름이 붙은 import 구문은 무시됩니다
   - 환경변수 사용 예시) `python vjassp.py "MyRPGMap.jp" DEBUG REFORGED` 
