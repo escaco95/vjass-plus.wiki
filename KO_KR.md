@@ -1,5 +1,30 @@
 vJASS+ 위키에 오신 걸 환영합니다
 
+## 주석 작성하기
+
+`vJASS+` 는 `python` 언어 스타일의 주석을 제공합니다.
+
+> 대응되는 vJASS 기능
+
+```
+// 한 줄 주석
+/* 여러
+줄
+주석 */
+```
+
+> 사용 사례
+
+```
+# 한 줄 주석
+"""
+여러
+줄
+주석
+"""
+```
+
+
 ## Import 구문
 
 개발하고자 하는 유즈맵의 규모에 따라, 여러분의 코드가 길어질 수 있습니다. <br/>
@@ -31,3 +56,4 @@ when 환경변수 import 경로
     - 이 경우 `when DEBUG` 이름이 붙은 import 구문은 무시됩니다
   - 환경변수 사용 예시) `python vjassp.py "MyRPGMap.jp" DEBUG REFORGED` 
     - 이 경우 `when DEBUG`, `when REFORGED` 에 해당하는 import 구문이 처리됩니다 
+
