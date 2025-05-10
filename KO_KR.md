@@ -142,3 +142,139 @@ native NoArgNative()
 
 - 형식: `native <이름>(<파라미터 목록>) -> <반환형>`
 - 파라미터가 없으면 `nothing`, 반환형이 없으면 `nothing` 으로 처리합니다.
+
+## Function 정의 구문
+
+DSL 함수 정의는 Python 스타일 `:` 블록이며, vJASS `function` 으로 변환됩니다.
+
+> 대응되는 vJASS 기능
+
+```
+private function Sum takes integer a, integer b returns integer
+    return a + b
+endfunction
+```
+
+> 사용 사례
+
+```
+api Sum(a, b) -> integer:
+    return a + b
+
+global InitGame():
+    call Setup()
+```
+
+> 상세 설명
+
+- 형식: `[(api|global) ]<이름>(<파라미터>) -> <반환형>:`
+- `api` → `public function`, `global` → `private function` 으로 변환됩니다.
+- 블록 내 `return`, 함수 호출, 변수 할당은 `call`/`set` 프리픽스가 자동 적용됩니다.
+
+## 변수 선언 구문
+
+DSL 변수 선언은 전역(globals) 및 로컬(local) 변수를 정의합니다.
+
+> 대응되는 vJASS 기능
+
+```
+globals
+    integer GlobalVar = 5
+    real ArrayVar array
+endglobals
+
+private function Func() takes nothing returns nothing
+    local integer LocalVar
+    local constant real ConstLocal = 3.0
+endfunction
+```
+
+> 사용 사례
+
+```
+integer x
+real y = 5.0
+boolean *flag = true
+api string *name = "John"
+```
+
+> 상세 설명
+
+- 형식: `[(api|global) ]<타입> [*]<이름> [= 초기값]`
+- `*` 를 붙여야 수정 가능한 변수가 됩니다
+- `[...]` 배열, `{...}` 해시테이블 초기화가 자동 처리됩니다
+- 함수 내부 선언은 `local`, 외부 선언은 자동으로 `globals` 블록으로 호이스팅됩니다.
+
+## 제어문
+
+### If/Elseif/Else 구문
+
+> 대응되는 vJASS 기능
+
+```
+if cond then
+    // …
+elseif cond2 then
+    // …
+else
+    // …
+endif
+```
+
+> 사용 사례
+
+```
+if x > 0:
+    Positive()
+elseif x < 0:
+    Negative()
+else:
+    Zero()
+```
+
+> 상세 설명
+
+- `if <조건>:` → `if <조건> then`
+- `elseif <조건>:` → `elseif <조건> then`
+- `else:` → `else`
+- 자동으로 `endif` 로 블록을 닫습니다
+
+### Loop/While/Until 구문
+
+> 대응되는 vJASS 기능
+
+```
+loop
+    // 무한 루프
+endloop
+
+loop
+    exitwhen not(x < 10)
+    // while x < 10
+endloop
+
+loop
+    exitwhen done
+    // until done
+endloop
+```
+
+> 사용 사례
+
+```
+loop:
+    // 무한 루프
+
+while x < 10:
+    // 조건 루프
+
+until done:
+    // 조건 만족 시 종료
+```
+
+> 상세 설명
+
+- `loop:` → `loop` … `endloop`
+- `while <조건>:` → `loop` + `exitwhen not (<조건>)`
+- `until <조건>:` → `loop` + `exitwhen <조건>`
+- 블록 종료는 자동 `endloop` 처리됩니다. 
