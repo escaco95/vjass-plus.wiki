@@ -57,3 +57,88 @@ when 환경변수 import 경로
   - 환경변수 사용 예시) `python vjassp.py "MyRPGMap.jp" DEBUG REFORGED` 
     - 이 경우 `when DEBUG`, `when REFORGED` 에 해당하는 import 구문이 처리됩니다 
 
+## Type 구문
+
+`vJASS+` 의 `type` 구문은 새로운 구조체(struct)를 정의합니다. <br/>
+단, 빌드 시간 증가 및 의도치 않은 추가 코드의 생성을 방지하기 위해 구조체 기능은 매우 제한적으로 적용됩니다.
+
+> 대응되는 vJASS 기능
+
+```
+struct MyType extends array
+endstruct
+```
+
+> 사용 사례
+
+```
+type indexer extends handle
+type GameData extends handle
+type tick extends integer
+```
+
+- `extends handle` 인 경우, `create` `destroy` 가능한 일반 구조체로 취급합니다
+- `extends integer` 인 경우, 추가 코드를 만들지 않는 `extends array` 형 구조체로 취급합니다
+
+## Library, Content(Scope) 구문
+
+내 지도에서 제공할 콘텐츠 관련한 코드를 작성하는 `content` 구문. <br/> 
+전반적인 맵 콘텐츠에서 사용할 수 있는 공통 기능을 묶고 싶을 때 사용할 수 있는 `library` 구문입니다.
+
+> 대응되는 vJASS 기능
+
+```
+library MyLib initializer onInit requires Core
+    private function onInit takes nothing returns nothing
+        call SetupCore()
+    endfunction
+endlibrary
+
+scope GameLogic initializer onInit
+    private function onInit takes nothing returns nothing
+        call InitGame()
+    endfunction
+endscope
+```
+
+> 사용 사례
+
+```
+library MyLib:
+    uses Core
+    init:
+        SetupCore()
+
+content GameLogic:
+    init:
+        InitGame()
+```
+
+> 상세 설명
+
+- library <이름>: 으로 블록을 열고, endlibrary 로 닫습니다.
+- 내부 uses 구문은 requires 절에, init: 블록은 initializer onInit 형태의 초기화 함수로 자동 추가됩니다.
+- content 뒤에 이름을 주거나 생략하면 UUID 기반 이름을 생성합니다.
+- 블록 내 init: 및 함수 정의가 모두 scope <이름> initializer onInit 블록으로 묶입니다.
+
+## Native 구문
+
+`native` 구문을 통해 외부 API(네이티브) 함수를 선언할 수 있습니다.
+
+> 대응되는 vJASS 기능
+
+```
+native GetUnitX takes unit whichUnit returns real
+```
+
+> 사용 사례
+
+```
+native MyNativeFunc(a, b) -> integer
+native NoArgNative()
+```
+
+> 상세 설명
+
+- 형식: `native <이름>(<파라미터 목록>) -> <반환형>`
+- 파라미터가 없으면 `nothing`, 반환형이 없으면 `nothing` 으로 처리합니다.
