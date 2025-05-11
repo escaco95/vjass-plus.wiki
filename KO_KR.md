@@ -42,21 +42,28 @@ vJASS+ 위키에 오신 걸 환영합니다
 > 사용 사례
 
 ```
-import 경로
+import 파일경로
+import 폴더경로.*
+import 폴더경로.**
 when 환경변수 import 경로
 ```
 
 > 상세 설명
 
 - 모든 `vJASS+` 파일은 반드시 `.jp` 확장자로 끝나야 합니다.
-- `경로` 에서 파일의 확장자는 생략할 수 있습니다.
-  - 예시) 🆗 `import OtherFile.jp`, 🆗 `import OtherFile`
+- `경로` 에서 파일의 확장자는 생략해야 합니다.
+  - 예시) 🚫 `import OtherFile.jp`, 👌 `import OtherFile`
 - `환경변수` 는 `vJASS+ py 파일` 을 실행할 때 `명령줄` 뒤에 붙인 추가 옵션입니다
   - 환경변수 없는 예시) `python vjassp.py "MyRPGMap.jp"`
     - 이 경우 `when DEBUG` 이름이 붙은 import 구문은 무시됩니다
   - 환경변수 사용 예시) `python vjassp.py "MyRPGMap.jp" DEBUG REFORGED` 
-    - 이 경우 `when DEBUG`, `when REFORGED` 에 해당하는 import 구문이 처리됩니다 
-
+    - 이 경우 `when DEBUG`, `when REFORGED` 에 해당하는 import 구문이 처리됩니다
+- `.*` 폴더 얕은 import
+  - 경로를 `.*` 으로 끝낸 경우, 해당 폴더 내의 모든 `.jp` 파일을 import 합니다
+- `.**` 폴더 전체 import
+  - 경로를 `.**` 으로 끝낸 경우, 해당 폴더와 모든 하위 폴더 내 `.jp` 파일을 import 합니다
+  - ⚠️ 너무 거대한 폴더를 import 할 경우, 오랜 시간이 걸리거나 변환에 실패할 수 있습니다
+    
 ## Type 구문
 
 `vJASS+` 의 `type` 구문은 새로운 구조체(struct)를 정의합니다. <br/>
