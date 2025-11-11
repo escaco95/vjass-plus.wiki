@@ -1,1 +1,1 @@
-aaa
+<h1> <a href="https://github.com/escaco95/vjass-plus/wiki/%EC%84%A4%EC%B9%98-%EB%B0%8F-%EC%84%B8%ED%8C%85-:-KO_KR">🛠 설치 및 최초 실행<a> </h1>
