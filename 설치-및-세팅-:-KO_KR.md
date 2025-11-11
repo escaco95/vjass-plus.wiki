@@ -78,3 +78,5 @@ vJASS+ 위키에 오신 걸 환영합니다
 PS ...> ."vjassp.bat" "main.jp"
 PS ...> ."d:\디렉토리\경로\vjassp.bat" "d:\디렉토리\경로\main.jp" 
 ```
+
+**만약 .jp 파일의 이름이 main.jp 일 경우, .bat 파일을 그냥 실행만 하면 자동으로 찾습니다**
